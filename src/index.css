@@ -1,0 +1,65 @@
+/* Layout: one centered column. Score hero (CPA | GPA) on top, tools row, add form, editable table. */
+  :root {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface2: #1d242d;
+    --line: #2a323d;
+    --fg: #e8ecf1;
+    --muted: #8b97a6;
+    --accent: #5eead4;
+    --accent-ink: #06201c;
+    --good: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --surface2: #eef1f4;
+    --line: #d5dbe2;
+    --fg: #141a21;
+    --muted: #5b6776;
+    --accent: #0f766e;
+    --accent-ink: #ffffff;
+    --good: #15803d;
+    --warn: #a16207;
+    --bad: #b91c1c;
+    color-scheme: light;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px 48px;
+  }
+  .display { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; letter-spacing: -0.02em; }
+  .num { font-variant-numeric: tabular-nums; }
+  .label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .field {
+    background: var(--surface2); color: var(--fg); border: 1px solid var(--line);
+    border-radius: 6px; padding: 7px 10px; width: 100%; min-width: 0; font: inherit;
+  }
+  .field:focus-visible, .btn:focus-visible, .chk:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .field-cell { background: transparent; border-color: transparent; padding: 6px 8px; }
+  .field-cell:hover { border-color: var(--line); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--line); background: var(--surface2); color: var(--fg);
+    border-radius: 6px; padding: 7px 12px; font-weight: 500; cursor: pointer; font: inherit; font-weight: 500;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .btn-primary:hover { filter: brightness(1.08); border-color: var(--accent); }
+  .btn-danger { color: var(--bad); }
+  .chk { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .pill { display: inline-block; min-width: 2.2em; text-align: center; padding: 1px 8px; border-radius: 99px; font-weight: 600; font-size: 12px; border: 1px solid currentColor; }
+  th { text-align: left; }
+  tbody tr { border-top: 1px solid var(--line); }
+  tbody tr.is-term { background: var(--surface2); }
+  select.field option { background: var(--surface); color: var(--fg); }
+  @media (prefers-reduced-motion: no-preference) { .bar { transition: width .25s ease; } }
