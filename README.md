@@ -1,11 +1,15 @@
-# Troy GPA calculator
+# GPA calculator
 
-## Cách 1: chạy ngay (không cần cài gì)
-Mở file `standalone/troy-gpa.html` bằng trình duyệt (cần internet để tải React/Tailwind từ CDN).
+## Hai trang
 
-## Cách 2: dự án Vite + React
-```
+- `#/` : GPA/CPA, import/export JSON. Mỗi môn có công tắc "Tính vào GPA/CPA".
+- `#/course-calculator`, `#/course/<mã môn>` : tính điểm học phần theo syllabus, đẩy điểm chữ về trang GPA.
+
+Dùng `HashRouter` nên tải lại trang con trên GitHub Pages không bị 404.
+
+## Chạy
+
+```bash
 npm install
 npm run dev
 ```
-Tailwind được nạp qua CDN trong `index.html`.
